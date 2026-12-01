@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "3.28.0"
+  version: "3.28.1"
 
 package:
   name: nxselector
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://github.com/nexdatas/nxselector/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 6573717b557f225895ae2e3cecf3d3d694581eb96d5d778adf2343adedc2cf05
+  sha256: 4239d3e43570c8c2b00e07254c972786780d81d5b8d7ae9733fcfe40c861cebc
 
 build:
   noarch: python
@@ -62,6 +62,11 @@ tests:
       python_version:
         - ${{ python_min }}.*
         - "*"
+      # qt-main 5.15.15 builds with libcups 2.4 cannot be installed together
+      # with qt-webengine (libcups <2.4), so taurus falls back to 5.1.8
+      # (numpy <2) while ml_dtypes 0.6.0 is installed whose pip metadata
+      # requires numpy >=2.0.0, i.e. pip check fails outside nxselector
+      pip_check: false
   - script:
       - if: unix
         then:
