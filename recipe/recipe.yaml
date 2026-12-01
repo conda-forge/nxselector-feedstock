@@ -62,6 +62,11 @@ tests:
       python_version:
         - ${{ python_min }}.*
         - "*"
+      # qt-main 5.15.15 builds with libcups 2.4 cannot be installed together
+      # with qt-webengine (libcups <2.4), so taurus falls back to 5.1.8
+      # (numpy <2) while ml_dtypes 0.6.0 is installed whose pip metadata
+      # requires numpy >=2.0.0, i.e. pip check fails outside nxselector
+      pip_check: false
   - script:
       - if: unix
         then:
